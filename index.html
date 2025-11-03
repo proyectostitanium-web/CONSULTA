@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Consulta RFC STPS</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; max-width: 600px; margin: auto; }
+    button { padding: 10px 20px; font-size: 1rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Consulta tu registro ante la STPS</h1>
+  <p>Hemos pre-llenado el RFC para ti. A continuación:</p>
+  <ol>
+    <li>Haz clic en el botón para copiar automáticamente el RFC.</li>
+    <li>A continuación se abrirá la página oficial donde debes pegarlo y clicar “Consultar”.</li>
+  </ol>
+
+  <p><strong>RFC: <span id="rfc">HEFO9404173S4</span></strong></p>
+  <button id="botonCopiar">Copiar RFC & Abrir Consulta</button>
+
+  <script>
+    document.getElementById('botonCopiar').addEventListener('click', function() {
+      const rfc = document.getElementById('rfc').textContent;
+      // Copiar al portapapeles
+      navigator.clipboard.writeText(rfc).then(function() {
+        // Una vez copiado: abrir la página de consulta
+        window.location.href = 'https://agentes.stps.gob.mx/Buscador/BuscadorAgente.aspx';
+      }, function(err) {
+        alert('No fue posible copiar al portapapeles. Por favor copia manualmente: ' + rfc);
+        // Aun así abrir la página
+        window.location.href = 'https://agentes.stps.gob.mx/Buscador/BuscadorAgente.aspx';
+      });
+    });
+  </script>
+
+</body>
+</html>
